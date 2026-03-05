@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrapalarm"
+version = "1.0.0"
+description = "Sophisticated web scraping monitoring system with configurable alerts"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "pyyaml>=6.0",
+    "APScheduler>=3.10.0",
+    "rich>=13.0.0",
+    "rich-click>=1.7.0",
+    "click>=8.1.0",
+    "jinja2>=3.1.0",
+    "python-dotenv>=1.0.0",
+    "apprise>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-mock>=3.12.0",
+    "responses>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["scrapalarm*"]
+
+[project.scripts]
+scrapalarm = "scrapalarm.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

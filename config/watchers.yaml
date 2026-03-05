@@ -1,0 +1,65 @@
+global:
+  user_agents:
+  - Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0
+    Safari/537.36
+  - Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0
+  - Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) AppleWebKit/605.1.15 (KHTML, like
+    Gecko) Version/17.2 Safari/605.1.15
+  default_interval_minutes: 30
+  log_level: INFO
+  request_timeout: 30
+notifications:
+  desktop:
+    type: desktop
+    enabled: true
+    urgency: critical
+    icon: dialog-warning
+    timeout_ms: 30000
+  console:
+    type: console
+    enabled: true
+  log:
+    type: log
+    enabled: true
+  ntfy-mobile:
+    type: ntfy
+    enabled: true
+    topic: Scrapalarm_vincheetah
+watchers:
+- name: ndv
+  url: https://as.univ-lyon1.fr/categorie/volleyball/
+  strategy: new_items
+  enabled: true
+  interval_minutes: 5
+  notifications:
+  - desktop
+  - console
+  - log
+  - ntfy-mobile
+  headers: {}
+  max_retries: 3
+  retry_delay_seconds: 10
+  description: Surveille les articles sur le volleyball de l'AS Lyon 1, en particulier
+    la Nuit du Volley
+  track_hash: true
+  css_selector: article h3 a, .post h3 a, h3.entry-title a
+  parser: as_lyon1_volley
+- name: ugc
+  url: https://fidelite.ugc.fr/catalogue-cadeaux.html
+  strategy: new_items
+  enabled: true
+  interval_minutes: 5
+  notifications:
+  - desktop
+  - console
+  - log
+  - ntfy-mobile
+  headers: {}
+  max_retries: 3
+  retry_delay_seconds: 15
+  description: Surveille les nouveaux cadeaux culture dans le catalogue fidélité UGC
+    (uniquement Cadeaux Culture)
+  track_hash: true
+  css_selector: h3
+  parser: ugc_catalogue
+  category_filter: CADEAUX CULTURE
